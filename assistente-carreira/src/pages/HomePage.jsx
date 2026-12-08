@@ -30,7 +30,12 @@ function HomePage() {
         {callToAction}
       </div>
 
-      <Box component="img" src={HomeIMG} alt="Imagem da Home" />
+      <Box
+        component="img"
+        src={HomeIMG}
+        alt="Imagem da Home"
+        sx={{ width: "100%", height: "auto" }}
+      />
     </>
   );
 }
