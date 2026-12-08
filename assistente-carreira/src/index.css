@@ -1,0 +1,97 @@
+:root {
+    --accent: #1f4e79;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color-scheme: light dark;
+}
+
+body {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+    border-bottom: 1px solid #8884;
+}
+
+nav a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+form,
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #8886;
+}
+
+button {
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+button.secondary {
+    background: transparent;
+    color: inherit;
+    border-color: #8886;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid #4a90d9;
+    outline-offset: 2px;
+}
+
+.card {
+    border: 1px solid #8884;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.error {
+    color: #c0392b;
+}
+
+.ok {
+    color: #2e8b57;
+}
+
+.result {
+    white-space: pre-wrap;
+}
+
+.tag {
+    background: #8883;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    margin-right: 0.4rem;
+    font-size: 0.85rem;
+}
