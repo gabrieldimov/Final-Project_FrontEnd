@@ -9,7 +9,7 @@ import ErrorMessage from "../components/ErrorMessage";
 function AnalyzeResumePage() {
   const [analysisType, setAnalysisType] = useState(analysisTypes[0]);
   const [resumeText, setResumeText] = useState("");
-  const [result, setResult] = useState(null); // {analysisType, resumeText, analysis}
+  const [result, setResult] = useState(null);
   const [title, setTitle] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -19,19 +19,27 @@ function AnalyzeResumePage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (loading) return; // evita envios repetidos
+
+    if (loading) return;
+
     setLoading(true);
     setError("");
     setResult(null);
     setSaved(false);
     setSaveError("");
+
     try {
       const analysis = await askDeepSeek(resumeText, analysisType);
-      // Guardamos uma "fotografia" dos dados que originaram este resultado
-      setResult({ analysisType, resumeText, analysis });
-      setTitle(analysisType); // título automático, editável antes de guardar
+
+      setResult({
+        analysisType,
+        resumeText,
+        analysis,
+      });
+
+      setTitle(analysisType);
     } catch (err) {
-      setError(err.message); // o currículo mantém-se no campo
+      setError(err.message || "Erro ao analisar currículo.");
     } finally {
       setLoading(false);
     }
@@ -61,6 +69,7 @@ function AnalyzeResumePage() {
   return (
     <div className="stack">
       <h1>Analisar currículo</h1>
+
       <ResumeForm
         analysisType={analysisType}
         onTypeChange={setAnalysisType}
@@ -69,7 +78,9 @@ function AnalyzeResumePage() {
         onSubmit={handleSubmit}
         loading={loading}
       />
+
       <ErrorMessage message={error} />
+
       {result && (
         <AnalysisResultBox
           result={result}
@@ -81,6 +92,7 @@ function AnalyzeResumePage() {
           saveError={saveError}
         />
       )}
+
       {saved && <Link to="/history">Ver o histórico</Link>}
     </div>
   );
